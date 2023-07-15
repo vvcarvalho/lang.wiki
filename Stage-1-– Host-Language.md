@@ -4,8 +4,6 @@ When developing a new programming language, one of the crucial decisions to make
 
 In this page, we will compare three popular, so called "system" programming languages: C, Zig, and Rust. We will evaluate them based on various criteria in order to aid the decision for picking one and creating the stage 1 interpreter.
 
-**TODO: Add Ada to the comparison list**
-
 ## Criteria
 
 The following criteria will be used to assess the suitability of each host language:
@@ -61,3 +59,11 @@ The following criteria will be used to assess the suitability of each host langu
 - C: King.
 - Zig: Zig emphasizes compatibility with C, allowing direct use of C libraries and easy integration with existing C codebases. There are issues with using C macros, however.
 - Rust: Rust provides Foreign Function Interface (FFI) capabilities to interface with C and other languages. It allows calling C functions directly and includes tools for generating bindings to C libraries. However calling C code *may* break some guarantees that Rust relies on, some community members dislike the use of `unsafe` which might be unavoidable for performance or functionality reasons.
+
+## Other factors
+
+### Memory Allocation
+
+One of the goals of the language is to not get in the way of the programmer. Naturally, garbage collection (GC) is well suited to that goal. GCs also have a very positive impact in the reliability and safety of programs. However, they are not a panacea. Especially when dealing with high performance, low latency systems. Memory allocation must have other less automatic solutions that are still ergonomic to use. For example, arena allocation.
+
+While both C and Rust can have different memory allocators, the design of Zig is made from the ground up with it in mind. We can take advantage of a standard interface that's being extensively used and tested to provide both automatic and semi-automatic memory management solutions.
