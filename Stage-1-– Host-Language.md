@@ -70,7 +70,7 @@ While both C and Rust can have different memory allocators, the design of Zig is
 
 ### Language Features
 
-Rust and Zig, being more modern languages, boast a more extensive standard library than C. Both Rust and Zig have [algebraic data types](https://en.wikipedia.org/wiki/Algebraic_data_type), which make developing easier in many cases. They provide modern features for dealing with memory management like RAII in Rust and the `defer` keyword in Zig and straightforward, compiler enforced error handling. 
+Rust and Zig, being more modern languages, boast a more extensive standard library than C. Both Rust and Zig have [algebraic data types](https://en.wikipedia.org/wiki/Algebraic_data_type), which make developing easier in many cases. They provide modern features for dealing with memory management like RAII in Rust and the `defer` keyword in Zig and straightforward, compiler enforced error handling.  Portable SIMD is an experimental feature on both.
 
 Data structure layout in Rust is similar to C, and the Rust type system ensures edge cases are handled ([sometimes to the detriment of the programmers sanity](https://rust-unofficial.github.io/too-many-lists/)). Zig makes ergonomic neat features like [arbitrary length integer types](https://ziglang.org/documentation/master/#Integers) easier to use, and is growing a very robust compile-time meta system to handle interfaces and types. Both Zig and Rust provide more advanced ways to do compile-time computation. Rust also has an edge by providing a [macro system](https://doc.rust-lang.org/reference/macros.html). [Undefined](https://ziglang.org/documentation/master/#Undefined-Behavior) [behavior](https://doc.rust-lang.org/reference/unsafety.html) is also much more explicit in both languages.
 
